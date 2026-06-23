@@ -25,11 +25,6 @@ class SQLManager:
         table.nextId = table.nextId + 1
         table.rows[rowId] = parsedValues
 
-    def sortValue(self, v):
-        if isinstance(v, int):
-            return (0, v)   # numbers first, sorted numerically
-        return (1, v)       # strings second, sorted lexicographically
-
     def select(self, tableName: str, conditions: List[List[str]], orderBy: List[str]) -> List[int]:
         table = self.tables[tableName]
         matchingIds = []
@@ -61,32 +56,25 @@ class SQLManager:
             return int(s)
         except ValueError:
             return s
-
-    def compare(self, a, b):
-        a = self.sortValue(a)
-        b = self.sortValue(b)
-
-        if a < b:
-            return -1
-        if a > b:
-            return 1
-        return 0
+        
+    def sortValue(self, v):
+        if isinstance(v, int):
+            return (0, v)   # numbers first, sorted numerically
+        return (1, v)       # strings second, sorted lexicographically
 
     # Check if a row matches a condition
     def match(self, table, row, condition):
-        [colName, operator, valueStr] = condition
+        colName, operator, valueStr = condition
 
         colIdx = table.colIndex[colName]
-        rowValue = row[colIdx]
-        condValue = self.parseValue(valueStr)
-
-        cmp = self.compare(rowValue, condValue)
+        rowValue = self.sortValue(row[colIdx])
+        condValue = self.sortValue(self.parseValue(valueStr))
 
         if operator == "=":
-            return cmp == 0
+            return rowValue == condValue
         elif operator == ">":
-            return cmp > 0
+            return rowValue > condValue
         elif operator == "<":
-            return cmp < 0
+            return rowValue < condValue
         else:
             return False

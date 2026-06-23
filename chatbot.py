@@ -6,12 +6,12 @@ from typing import List
 
 
 class Bot:
-    def handle(self, sender: str, text: str, app: "ChatApp") -> None:
+    def handle(self, sender: str, text: str, app: ChatApp) -> None:
         pass
 
 
 class AwayBot(Bot):
-    def handle(self, sender: str, text: str, app: "ChatApp") -> None:
+    def handle(self, sender: str, text: str, app: ChatApp) -> None:
         if not text.startswith("/away "):
             return
 
@@ -21,7 +21,7 @@ class AwayBot(Bot):
 
 
 class TacoBot(Bot):
-    def handle(self, sender: str, text: str, app: "ChatApp") -> None:
+    def handle(self, sender: str, text: str, app: ChatApp) -> None:
         if not text.startswith("/givetaco "):
             return
 
@@ -46,7 +46,7 @@ class TacoBot(Bot):
 
 
 class MeetBot(Bot):
-    def handle(self, sender: str, text: str, app: "ChatApp") -> None:
+    def handle(self, sender: str, text: str, app: ChatApp) -> None:
         if not text.startswith("/meet "):
             return
 

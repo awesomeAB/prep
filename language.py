@@ -62,6 +62,36 @@ class Solution:
                 return None
             
         return Solution.substitute(function.getReturnType(), bindings)
+    
+    @staticmethod
+    def bind(expected: Node, actual: Node, bindings: dict):
+        if isGenericNode(expected):
+            name = expected.getValue()
+
+            if name not in bindings:
+                bindings[name] = actual
+                return True
+            
+            return str(bindings[name]) == str(actual)
+        
+        elif not expected.isTuple:
+            return not actual.isTuple and str(expected) == str(actual)
+
+        # expected is tuple
+        if not actual.isTuple:
+            return False
+
+        expected_children = expected.getTuple()
+        actual_children = actual.getTuple()
+
+        if len(expected_children) != len(actual_children):
+            return False
+            
+        for expected_child, actual_child in zip(expected_children, actual_children):
+            if not Solution.bind(expected_child, actual_child, bindings):
+                return False
+        
+        return True
 
     @staticmethod
     def clone(node: Node):
@@ -95,36 +125,6 @@ class Solution:
             resolved_children.append(resolved)
 
         return Node(resolved_children)
-
-    @staticmethod
-    def bind(expected: Node, actual: Node, bindings: dict):
-        if isGenericNode(expected):
-            name = expected.getValue()
-
-            if name not in bindings:
-                bindings[name] = actual
-                return True
-            
-            return str(bindings[name]) == str(actual)
-        
-        elif not expected.isTuple:
-            return not actual.isTuple and str(expected) == str(actual)
-
-        # expected is tuple
-        if not actual.isTuple:
-            return False
-
-        expected_children = expected.getTuple()
-        actual_children = actual.getTuple()
-
-        if len(expected_children) != len(actual_children):
-            return False
-            
-        for expected_child, actual_child in zip(expected_children, actual_children):
-            if not Solution.bind(expected_child, actual_child, bindings):
-                return False
-        
-        return True
 
     @staticmethod
     def main():

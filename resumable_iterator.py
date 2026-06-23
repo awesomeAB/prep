@@ -77,12 +77,6 @@ class Resumable2DIterator(ResumableIterator):
         while self.outer_index < len(self.items):
             current_list = self.items[self.outer_index]
 
-            # If this list is empty, go to the next one
-            if len(current_list) == 0:
-                self.outer_index += 1
-                self.inner_index = 0
-                continue
-
             # If we finished this list, go to the next one
             if self.inner_index >= len(current_list):
                 self.outer_index += 1

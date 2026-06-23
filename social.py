@@ -90,7 +90,7 @@ class SocialNetwork2:
             if userId in followees:
                 followers.append(follower)
 
-        return sorted(followers)
+        return list(followers)
 
     def recommendUsers(self, userId: int, snapId: int, k: int) -> List[int]:
         followees = set(self.getFollowees(userId, snapId))

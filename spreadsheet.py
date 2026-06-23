@@ -1,5 +1,6 @@
 class Spreadsheet:
     OPS = ['+', '-', '*', '/']
+    
     def __init__(self, ):
         self.sheet = {}
 

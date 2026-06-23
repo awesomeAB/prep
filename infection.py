@@ -2,6 +2,60 @@ from typing import List
 from collections import defaultdict, deque
 
 class Solution:
+    def time_to_full_infection(self, grid: List[List[int]]) -> int:
+        """
+        Grid values:
+        0 = healthy
+        1 = infected
+
+        Return the number of days until every cell is infected.
+        Return -1 if full infection is impossible.
+        """
+        
+        if not grid or not grid[0]:
+            return -1
+            
+        rows = len(grid)
+        cols = len(grid[0])
+        
+        queue = deque()
+        visited = set()
+        healthy, day = 0, 0
+        
+        for i in range(rows):
+            for j in range(cols):
+                current = grid[i][j]
+                
+                if current == 0:
+                    healthy+=1
+                
+                elif current == 1:
+                    queue.append((i,j))
+                    visited.add((i,j))
+                    
+        if healthy == 0:
+            return 0
+        
+        if not queue:
+            return -1
+            
+        while queue and healthy > 0:
+            day += 1
+            for _ in range(len(queue)):
+                i,j = queue.popleft()
+                
+                for r,c in [(i, j+1), (i, j-1), (i+1,j), (i-1, j)]:
+                    if (0 <= r < rows 
+                        and 0 <= c < cols 
+                        and (r,c) not in visited):
+                        healthy-=1
+                        visited.add((r,c))
+                        queue.append((r,c))
+            
+        
+        return day if healthy == 0 else -1
+    
+
     def daysToStabilize(self, grid: List[List[int]], threshold: int) -> int:
         if not grid or not grid[0]:
             return 0
@@ -9,7 +63,7 @@ class Solution:
         rows = len(grid)
         cols = len(grid[0])
         infected = deque()
-        infected_neighbor_count = defaultdict(int)
+        infected_neighbor_count = defaultdict(int) # or [[0]*cols for _ in range(rows)]
         visited = set()
         day = 0
 
